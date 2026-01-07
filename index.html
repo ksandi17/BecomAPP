@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<title>BECOM | Converter Numeric</title>
+
+<style>
+:root{
+  --blue:#2563eb;
+  --blue-soft:#eef3ff;
+  --bg:#f6f9ff;
+  --text:#1f2937;
+  --muted:#6b7280;
+  --radius:16px;
+}
+*{box-sizing:border-box;margin:0;padding:0;font-family:Inter,Segoe UI,sans-serif}
+body{background:var(--bg);color:var(--text);display:flex}
+/* ================= INTERACTIVE EFFECT ================= */
+
+/* SIDEBAR NAV HOVER */
+.nav a{
+  transition: all 0.3s ease;
+}
+.nav a:hover{
+  transform: translateX(6px);
+  box-shadow: 0 8px 20px rgba(37,99,235,.25);
+}
+
+/* HOME CARD INTERACTIVE */
+.home-card{
+  cursor: pointer;
+  transition: all 0.35s ease;
+}
+.home-card:hover{
+  transform: scale(1.05);
+  box-shadow: 0 20px 40px rgba(0,0,0,.12);
+}
+
+/* ICON ANIMATION */
+.home-card .icon{
+  transition: all 0.35s ease;
+}
+.home-card:hover .icon{
+  transform: rotate(-5deg) scale(1.15);
+}
+
+/* BUTTON INTERACTIVE */
+button{
+  transition: all 0.25s ease;
+}
+button:hover{
+  transform: translateY(-3px);
+  box-shadow: 0 10px 25px rgba(37,99,235,.35);
+}
+
+/* SWITCH BUTTON */
+.switch button{
+  transition: all 0.3s ease;
+}
+.switch button:hover{
+  background: rgba(37,99,235,.1);
+}
+
+/* CARD HOVER (GENERAL) */
+.card{
+  transition: all 0.3s ease;
+}
+.card:hover{
+  transform: translateY(-4px);
+}
+
+/* INPUT FOCUS */
+input:focus{
+  outline: none;
+  border-color: var(--blue);
+  box-shadow: 0 0 0 4px rgba(37,99,235,.15);
+}
+h1{
+    color: var(--blue);
+}
+
+
+/* SIDEBAR */
+.sidebar{
+  width:240px;background:#fff;min-height:100vh;padding:24px;
+  box-shadow:2px 0 15px rgba(0,0,0,.05);position:fixed;
+}
+.brand{font-size:20px;font-weight:700;color:var(--blue)}
+.brand small{display:block;font-size:12px;color:var(--muted)}
+.nav{margin-top:40px;list-style:none}
+.nav a{
+  display:flex;gap:12px;padding:12px 14px;margin-bottom:8px;
+  border-radius:12px;color:var(--text);text-decoration:none;cursor:pointer
+}
+.nav a.active,.nav a:hover{background:var(--blue);color:#fff}
+
+/* MAIN */
+main{margin-left:240px;width:100%;padding:40px 60px}
+section{display:none}
+
+/* CARD */
+.card{
+  background:#fff;border-radius:var(--radius);
+  padding:24px;box-shadow:0 15px 30px rgba(0,0,0,.06);
+  margin-bottom:24px;
+}
+h1{font-size:28px;margin-bottom:8px}
+.subtitle{color:var(--muted);margin-bottom:24px}
+.input-group{display:flex;gap:12px}
+input{flex:1;padding:14px;border-radius:12px;border:1px solid #ddd}
+button{
+  background:var(--blue);border:none;color:#fff;
+  padding:14px 22px;border-radius:12px;cursor:pointer
+}
+.clear{background:#9ca3af}
+
+/* HOME */
+.home-cards{
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:24px
+}
+.home-card{text-decoration:none;color:inherit}
+.icon{
+  width:48px;height:48px;border-radius:12px;background:var(--blue);
+  display:flex;align-items:center;justify-content:center;color:#fff;margin-bottom:12px
+}
+
+/* SWITCH */
+.switch{
+  display:flex;background:#f1f5ff;border-radius:14px;padding:4px;margin-bottom:16px
+}
+.switch button{flex:1;background:none;color:var(--text)}
+.switch button.active{background:var(--blue);color:#fff}
+
+footer{text-align:center;font-size:12px;color:var(--muted);margin-top:40px}
+</style>
+</head>
+
+<body>
+
+<aside class="sidebar">
+  <div class="brand">BECOM <small>Converter Numeric</small></div>
+  <ul class="nav">
+    <li><a onclick="show('home',this)" class="active">🏠 Home</a></li>
+    <li><a onclick="show('factorial',this)">🧮 Factorial </a></li>
+    <li><a onclick="show('prime',this)">🧩 Prime Factors</a></li>
+    <li><a onclick="show('binary',this)">💻 Binary</a></li>
+    <li><a onclick="show('credit',this)">ℹ️ Credit</a></li>
+  </ul>
+</aside>
+
+<main>
+
+<section id="home" style="display:block">
+  <h1>✨ BECOM ✨</h1>
+  <p class="subtitle">Your Asistant Converter Numeric</p>
+  <p class="subtitle"><i>Solusi  untuk Konversi perhitungan matematika siswa</i></p>
+  <div class="home-cards">
+    <div class="card home-card" onclick="show('factorial')">
+      <div class="icon">🧮</div><h3>Factorial Converter</h3>
+    </div>
+    <div class="card home-card" onclick="show('prime')">
+      <div class="icon">🧩</div><h3>Prime Factor</h3>
+    </div>
+    <div class="card home-card" onclick="show('binary')">
+      <div class="icon">01</div><h3>Binary Converter</h3>
+    </div>
+  </div>
+</section>
+
+<section id="factorial">
+  <h1>Factorial</h1>
+  <div class="card">
+    <div class="input-group">
+      <input id="factInput" placeholder="Contoh: 5">
+      <button onclick="factorial()">Hitung</button>
+      <button class="clear" onclick="clearFact()">Clear</button>
+    </div>
+  </div>
+  <div class="card" id="factResult"></div>
+</section>
+
+<section id="prime">
+  <h1>Prime Factorization</h1>
+  <div class="card">
+    <div class="input-group">
+      <input id="primeInput" placeholder="Contoh: 24,36">
+      <button onclick="prime()">Analisis</button>
+      <button class="clear" onclick="clearPrime()">Clear</button>
+    </div>
+  </div>
+  <div class="card" id="primeResult"></div>
+</section>
+
+<section id="binary">
+  <h1>Binary Converter</h1>
+  <div class="card">
+    <div class="switch">
+      <button id="b2d" class="active" onclick="setMode('b2d')">B → D</button>
+      <button id="d2b" onclick="setMode('d2b')">D → B</button>
+    </div>
+    <div class="input-group">
+      <input id="binInput">
+      <button onclick="convert()">Konversi</button>
+      <button class="clear" onclick="clearBin()">Clear</button>
+    </div>
+  </div>
+  <div class="card" id="binResult"></div>
+</section>
+
+<section id="credit">
+  <h1>Credit</h1>
+  <div class="card">
+    <p><b>Created by Kurnia Sandi</b></p>
+    <p>Mahasiswa S2 Teknik Informatika</p>
+    <p>Universitas Pamulang</p>
+  </div>
+</section>
+
+<footer>© Created by Kurnia Sandi - 2026</footer>
+
+</main>
+
+<script>
+function show(id, el){
+ document.querySelectorAll("section").forEach(s=>s.style.display="none");
+ document.getElementById(id).style.display="block";
+ document.querySelectorAll(".nav a").forEach(a=>a.classList.remove("active"));
+ if(el) el.classList.add("active");
+}
+
+
+function factorial(){
+ let n=+factInput.value,res=1,step=[];
+ for(let i=n;i>0;i--){res*=i;step.push(i)}
+ factResult.innerHTML=`${step.join(" × ")} = <b>${res}</b>`;
+}
+function clearFact(){factInput.value="";factResult.innerHTML=""}
+
+function prime(){
+ let nums=primeInput.value.split(",").map(n=>+n.trim());
+ let f=n=>{let r=[],d=2;while(n>1){if(n%d==0){r.push(d);n/=d}else d++}return r}
+ let all=nums.map(f);
+ let fpb=all.reduce((a,b)=>a.filter(x=>b.includes(x)));
+ let kpk=[...new Set(all.flat())];
+ primeResult.innerHTML=`
+<b>Bilangan:</b> ${nums.join(", ")}<br>
+<b>Bilangan prima:</b> ${kpk.join(", ")}<br>
+<b>FPB:</b> ${fpb.join(" × ")||"-"}<br>
+<b>KPK:</b> ${kpk.join(" × ")}
+`;
+}
+function clearPrime(){primeInput.value="";primeResult.innerHTML=""}
+
+let mode="b2d";
+function setMode(m){
+ mode=m;b2d.classList.toggle("active",m=="b2d");
+ d2b.classList.toggle("active",m=="d2b");
+}
+function convert(){
+ binResult.innerHTML=mode=="b2d"
+ ? parseInt(binInput.value,2)
+ : Number(binInput.value).toString(2);
+}
+function clearBin(){binInput.value="";binResult.innerHTML=""}
+</script>
+
+</body>
+</html>
